@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Memories Forever</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(
+          circle at center,
+          #2b1055,
+          #7597de,
+          #1c1c2e
+        );
+        background-size: 200% 200%;
+        animation: bgMove 12s ease infinite;
+        overflow: hidden;
+        color: white;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      @keyframes bgMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Particles */
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.4;
+        box-shadow: 0 0 8px white;
+        animation: float 12s linear infinite;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(100vh);
+        }
+        to {
+          transform: translateY(-10vh);
+        }
+      }
+
+      /* Envelope */
+      .scene {
+        text-align: center;
+      }
+
+      .envelope {
+        width: 300px;
+        height: 190px;
+        position: relative;
+        cursor: pointer;
+        animation: floatEnvelope 3s ease-in-out infinite;
+      }
+
+      @keyframes floatEnvelope {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .body-part {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ff512f, #dd2476);
+        border-radius: 12px;
+        position: absolute;
+        bottom: 0;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      .flap {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #24c6dc, #514a9d);
+        clip-path: polygon(0 0, 100% 0, 50% 60%);
+        position: absolute;
+        top: 0;
+        transform-origin: top;
+        transition: 1s;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .envelope.open .flap {
+        transform: rotateX(180deg);
+      }
+
+      .open-text {
+        margin-top: 20px;
+        letter-spacing: 3px;
+        opacity: 0.9;
+      }
+
+      /* Overlay */
+      .overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: black;
+        opacity: 0;
+        transition: 1s;
+      }
+      .overlay.show {
+        opacity: 1;
+      }
+
+      /* Final Section */
+      .final {
+        display: none;
+        width: 90%;
+        max-width: 900px;
+        padding: 60px;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 30px;
+        text-align: center;
+        animation: fadeIn 1s ease forwards;
+        box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .final h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 36px;
+        margin-bottom: 25px;
+        background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .final p {
+        font-size: 18px;
+        line-height: 2;
+        margin-bottom: 40px;
+      }
+
+      /* Slideshow */
+      .slideshow {
+        width: 100%;
+        height: 420px;
+        background: black;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: 1s;
+      }
+
+      .slide.active {
+        opacity: 1;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: black;
+        animation: zoom 6s ease-in-out infinite;
+      }
+
+      @keyframes zoom {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Hindi Section */
+      .hindi-section {
+        display: none;
+        margin-top: 40px;
+        animation: fadeIn 2s ease forwards;
+      }
+
+      .hindi-heading {
+        font-family: "Playfair Display", serif;
+        font-size: 38px;
+        margin-bottom: 30px;
+        background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .shayari {
+        font-size: 24px;
+        line-height: 2;
+        white-space: pre-line;
+        color: #ffe6f0;
+        margin-bottom: 30px;
+      }
+
+      /* Cute Pet */
+      .pet {
+        width: 120px;
+        height: 120px;
+        margin: auto;
+        position: relative;
+        animation: bounce 2s infinite;
+      }
+      .pet .face {
+        width: 100%;
+        height: 100%;
+        background: #ffcc99;
+        border-radius: 50%;
+        position: absolute;
+      }
+      .pet .eye {
+        width: 12px;
+        height: 12px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 40%;
+      }
+      .pet .eye.left {
+        left: 30%;
+      }
+      .pet .eye.right {
+        right: 30%;
+      }
+      .pet .mouth {
+        width: 30px;
+        height: 15px;
+        border-bottom: 4px solid black;
+        border-radius: 0 0 30px 30px;
+        position: absolute;
+        bottom: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .pet .ear {
+        width: 40px;
+        height: 60px;
+        background: #ffb380;
+        position: absolute;
+        top: -20px;
+        border-radius: 50%;
+      }
+      .pet .ear.left {
+        left: -10px;
+      }
+      .pet .ear.right {
+        right: -10px;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="overlay" id="overlay"></div>
+
+    <audio id="bgMusic">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="shayariVoice">
+      <source src="shayari-voice.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="scene" id="scene">
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="body-part"></div>
+        <div class="flap"></div>
+      </div>
+      <div class="open-text">OPEN THIS MEMORY</div>
+    </div>
+
+    <div class="final" id="final">
+      <h2>This Is Not Goodbye</h2>
+
+      <p>
+        As I step into a new chapter of life, I carry every laugh, every memory,
+        and every silent understanding with me. Distance may change cities, but
+        it cannot change connection. Some bonds do not fade — they travel with
+        us.
+      </p>
+
+      <div class="slideshow">
+        <div class="slide"><img src="photo1.jpeg" /></div>
+        <div class="slide"><img src="photo2.jpeg" /></div>
+        <div class="slide"><img src="photo3.jpeg" /></div>
+        <div class="slide"><img src="photo4.jpeg" /></div>
+        <div class="slide"><img src="photo5.jpeg" /></div>
+        <div class="slide"><img src="photo6.jpeg" /></div>
+        <div class="slide"><img src="photo7.jpeg" /></div>
+        <div class="slide"><img src="photo8.jpeg" /></div>
+        <div class="slide"><img src="photo9.jpeg" /></div>
+        <div class="slide"><img src="photo10.jpeg" /></div>
+        <div class="slide"><img src="photo11.jpeg" /></div>
+        <div class="slide"><img src="photo12.jpeg" /></div>
+        <div class="slide"><img src="photo13.jpeg" /></div>
+        <div class="slide"><img src="photo14.jpeg" /></div>
+        <div class="slide"><img src="photo15.jpeg" /></div>
+        <div class="slide"><img src="photo16.jpeg" /></div>
+        <div class="slide"><img src="photo17.jpeg" /></div>
+      </div>
+
+      <div class="hindi-section" id="hindiSection">
+        <div class="hindi-heading">यह अलविदा नहीं है</div>
+
+        <div class="shayari">
+          कुछ रिश्ते दूरी से कमजोर नहीं होते, वो वक्त के साथ और गहरे हो जाते
+          हैं। मंज़िलें बदल सकती हैं, पर साथ बिताए हुए लम्हे नहीं बदलते। दोस्ती
+          नाम है उस एहसास का, जो दूर रहकर भी दिल में रहता है।
+        </div>
+
+        <div class="pet">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="face"></div>
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openEnvelope() {
+        document.getElementById("envelope").classList.add("open");
+
+        setTimeout(() => {
+          document.getElementById("overlay").classList.add("show");
+        }, 600);
+
+        setTimeout(() => {
+          document.getElementById("scene").style.display = "none";
+          document.getElementById("overlay").classList.remove("show");
+          document.getElementById("final").style.display = "block";
+          startShow();
+        }, 1500);
+      }
+
+      function startShow() {
+        const music = document.getElementById("bgMusic");
+        const slides = document.getElementsByClassName("slide");
+        let index = 0;
+        const duration = 1700;
+
+        music.play();
+        slides[0].classList.add("active");
+
+        const interval = setInterval(() => {
+          slides[index].classList.remove("active");
+          index++;
+          if (index >= slides.length) {
+            clearInterval(interval);
+            return;
+          }
+          slides[index].classList.add("active");
+        }, duration);
+
+        music.onended = () => {
+          clearInterval(interval);
+          document.querySelector(".slideshow").style.display = "none";
+          document.getElementById("hindiSection").style.display = "block";
+          document.getElementById("shayariVoice").play();
+        };
+      }
+
+      for (let i = 0; i < 30; i++) {
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 6 + Math.random() * 6 + "s";
+        document.body.appendChild(p);
+      }
+    </script>
+  </body>
+</html>
